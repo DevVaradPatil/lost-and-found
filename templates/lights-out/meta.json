@@ -1,0 +1,19 @@
+{
+  "name": "Lights Out",
+  "description": "A dark storeroom you explore with a torch that follows your cursor. Your links are labelled boxes on a shelf; the EXIT sign and the cat's eyes always glow. A light switch shows everything.",
+  "tier": "medium",
+  "vibe": ["dark", "illustrated"],
+  "tech": ["css", "svg"],
+  "interaction": "cursor",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the EXIT sign and the door go." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The caption heading." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "One box on the shelf per link." }
+  ],
+  "inspiredBy": [
+    { "label": "Dribbble, flashlight and dark-room 404 pages", "url": "https://dribbble.com/search/flashlight-404" },
+    { "label": "MDN, CSS mask-image", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image" }
+  ]
+}

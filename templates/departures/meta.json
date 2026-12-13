@@ -1,0 +1,19 @@
+{
+  "name": "Departures",
+  "description": "A split-flap airport board. Your page is cancelled at gate 404; every other link is on time. Characters cycle into place and re-flip on hover.",
+  "tier": "medium",
+  "vibe": ["retro", "dark"],
+  "tech": ["css"],
+  "interaction": "ambient",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where “Back to home” points." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The heading above the board." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "One departure row per link." }
+  ],
+  "inspiredBy": [
+    { "label": "Dribbble, split-flap and airport board 404 pages", "url": "https://dribbble.com/search/split-flap" },
+    { "label": "Wikipedia, how split-flap displays work", "url": "https://en.wikipedia.org/wiki/Split-flap_display" }
+  ]
+}

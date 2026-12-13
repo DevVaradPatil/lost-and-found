@@ -1,0 +1,19 @@
+{
+  "name": "The Deep",
+  "description": "Scroll to dive after the missing page. The water darkens, a depth gauge counts down to 404 m, a 404 anchor sinks beside you, and an anglerfish lights the way back. Driven by CSS scroll timelines.",
+  "tier": "medium",
+  "vibe": ["illustrated", "calm"],
+  "tech": ["css", "svg"],
+  "interaction": "scroll",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the Home links go." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The heading at the surface." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Shown at the bottom, after a Home link." }
+  ],
+  "inspiredBy": [
+    { "label": "The Deep Sea by Neal Agarwal, the depth-scrolling idea", "url": "https://neal.fun/deep-sea/" },
+    { "label": "MDN, CSS scroll-driven animations", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations" }
+  ]
+}

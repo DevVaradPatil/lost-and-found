@@ -1,0 +1,20 @@
+{
+  "name": "Plain Good",
+  "description": "The default. A calm, well-made 404 with the missing path, site search and a way back. Follows light and dark mode.",
+  "tier": "simple",
+  "vibe": ["minimal"],
+  "tech": ["css"],
+  "interaction": "static",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the Go home button points." },
+    { "name": "title", "default": "\"This page doesn't exist\"", "description": "Main heading." },
+    { "name": "message", "default": "\"It may have moved…\"", "description": "Sentence after the missing path." },
+    { "name": "searchUrl", "default": "Google site: search", "description": "{host} and {query} are filled in. null hides search." }
+  ],
+  "inspiredBy": [
+    { "label": "shadcn not-found blocks on 21st.dev", "url": "https://21st.dev/community/components/s/404-page" },
+    { "label": "Untitled UI search 404", "url": "https://untitledui.com/react/marketing/404-pages/not-found-page-05" }
+  ]
+}

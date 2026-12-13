@@ -1,0 +1,19 @@
+{
+  "name": "Floor 404",
+  "description": "An elevator stopped at a floor that isn't in service. Each link is a floor button: press one and the doors shut, the display counts down, and you arrive.",
+  "tier": "medium",
+  "vibe": ["retro", "playful"],
+  "tech": ["css"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the Lobby button and the stairs link go." },
+    { "name": "title", "default": "\"This floor is not in service\"", "description": "The heading behind the doors." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "One floor button per link, numbered from 1." }
+  ],
+  "inspiredBy": [
+    { "label": "Dribbble, elevator and lift 404 pages", "url": "https://dribbble.com/search/elevator-404" },
+    { "label": "MDN, the pageshow event and the back/forward cache", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event" }
+  ]
+}

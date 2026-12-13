@@ -1,0 +1,19 @@
+{
+  "name": "Pond",
+  "description": "A still night pond with the moon and an upside-down 404 reflected in it. Move or tap to send ripples across; they bend the reflection in real time. A paper boat drifts by and takes you home.",
+  "tier": "advanced",
+  "vibe": ["calm", "dark"],
+  "tech": ["webgl", "canvas"],
+  "interaction": "cursor",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the paper boat goes." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The heading above the water." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Small links along the bottom." }
+  ],
+  "inspiredBy": [
+    { "label": "Hugo Elias, 2D water ripple algorithm", "url": "https://web.archive.org/web/20160418004149/http://freespace.virgin.net/hugo.elias/graphics/x_water.htm" },
+    { "label": "Evan Wallace, WebGL Water", "url": "https://madebyevan.com/webgl-water/" }
+  ]
+}

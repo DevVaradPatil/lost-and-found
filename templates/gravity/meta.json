@@ -1,0 +1,20 @@
+{
+  "name": "Gravity",
+  "description": "The page holds together for a second, shakes, then every letter, word and button drops into a pile. Fling the pieces around; a plain tap on a button still follows it, and Fix it snaps everything back.",
+  "tier": "advanced",
+  "vibe": ["playful"],
+  "tech": ["physics"],
+  "interaction": "playable",
+  "deps": ["matter-js"],
+  "devDeps": ["@types/matter-js"],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "The orange Back to home button." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The heading. Each letter becomes its own body." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Buttons that fall with everything else." }
+  ],
+  "inspiredBy": [
+    { "label": "Google Gravity, the 2009 Mr. Doob experiment", "url": "https://mrdoob.com/projects/chromeexperiments/google-gravity/" },
+    { "label": "matter-js", "url": "https://brm.io/matter-js/" }
+  ]
+}

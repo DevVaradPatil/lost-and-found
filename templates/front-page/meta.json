@@ -1,0 +1,19 @@
+{
+  "name": "Front Page",
+  "description": "A broadsheet that reports your missing page as breaking news, quoting the exact URL. Halftone photo, paper grain, and a classifieds column that links to your real sections.",
+  "tier": "simple",
+  "vibe": ["editorial"],
+  "tech": ["css", "svg"],
+  "interaction": "static",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where “Back to the front page” points." },
+    { "name": "title", "default": "\"Page vanishes without a trace\"", "description": "The headline." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Listed in the classifieds column." }
+  ],
+  "inspiredBy": [
+    { "label": "Dribbble, editorial and mega-type 404 pages", "url": "https://dribbble.com/search/404-page" },
+    { "label": "CSS-Tricks, the CSS halftone technique", "url": "https://css-tricks.com/making-a-halftone-effect-with-css/" }
+  ]
+}

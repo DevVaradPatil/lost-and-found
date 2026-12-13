@@ -1,0 +1,22 @@
+{
+  "name": "Glass",
+  "description": "A chunky glass \"404\" that bends the type behind it. Press and hold to overload it until it shatters, then watch the shards fly home.",
+  "tier": "advanced",
+  "vibe": ["3d", "playful"],
+  "tech": ["webgl", "three"],
+  "interaction": "playable",
+  "deps": ["three", "@react-three/fiber"],
+  "devDeps": ["@types/three"],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the home button points." },
+    { "name": "text", "default": "\"404\"", "description": "The glass letters." },
+    { "name": "fontUrl", "default": "Helvetiker Bold (CDN)", "description": "Any three.js typeface JSON. Self-host to drop the CDN." },
+    { "name": "title", "default": "\"Page not found\"", "description": "Heading at the bottom." },
+    { "name": "message", "default": "\"This page broke into pieces…\"", "description": "Line under the heading." }
+  ],
+  "inspiredBy": [
+    { "label": "Trionn, 3D typography with hold to blast (Awwwards)", "url": "https://www.awwwards.com/inspiration/404-page-3d-typography-with-hold-to-blast-trionn-1" },
+    { "label": "Dribbble, frozen ice 3D 404 animations", "url": "https://dribbble.com/search/404-animation" }
+  ]
+}

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #e9e6e1;
+      color: #141210;
+      font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    .flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    main {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(1.5rem, 7vh, 4rem);
+      width: min(34rem, calc(100% - 2.5rem));
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 650; letter-spacing: -.01em; }
+    p { margin: .35rem 0 1.25rem; color: #6d6760; font-size: .9375rem; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+    .home, .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      height: 2.75rem;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      font-size: .9375rem;
+      font-weight: 500;
+    }
+    .home {
+      pointer-events: auto;
+      background: #141210;
+      color: #f4f1ec;
+      text-decoration: none;
+      transition: transform .15s, background-color .15s;
+    }
+    .home:hover { background: #2a2622; }
+    .home:active { transform: scale(.97); }
+    .home:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 3px; }
+    .hint {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(20, 18, 16, .16);
+      color: #4a4540;
+      font-size: .875rem;
+    }
+    .hint::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 90, 31, .22);
+      transform: scaleX(var(--charge, 0));
+      transform-origin: left;
+    }
+    .hint span { position: relative; }
+    kbd {
+      font: inherit;
+      font-size: .75rem;
+      padding: 0 .35rem;
+      border: 1px solid rgba(20, 18, 16, .22);
+      border-radius: .3rem;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <div class="flash" aria-hidden="true"></div>
+  <main>
+    <h1>Page not found</h1>
+    <p>This page broke into pieces. You might as well break the rest.</p>
+    <div class="row">
+      <a class="home" id="home" href="/">Back to home <span aria-hidden="true">→</span></a>
+      <span class="hint" aria-hidden="true"><span>Hold anywhere or <kbd>Space</kbd> to shatter</span></span>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { FontLoader } from "three/addons/loaders/FontLoader.js";
+    import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+    import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
+
+    const CONFIG = {
+      homeHref: "/",
+      text: "404",
+      // Any three.js typeface JSON. Host it yourself if you'd rather not use the CDN.
+      fontUrl: "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r187/examples/fonts/helvetiker_bold.typeface.json",
+    };
+
+    const SHARDS = 160;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canvas = document.querySelector("canvas");
+    const hint = document.querySelector(".hint");
+    const flashEl = document.querySelector(".flash");
+    document.getElementById("home").href = CONFIG.homeHref;
+
+    // Renderer, scene, camera
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#e9e6e1");
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0, 10);
+
+    // Backdrop: rows of type for the glass to bend
+    const backdrop = new THREE.Mesh(
+      new THREE.PlaneGeometry(40, 8.6),
+      new THREE.MeshBasicMaterial({ map: typeTexture(), toneMapped: false }),
+    );
+    backdrop.position.z = -4;
+    scene.add(backdrop);
+
+    // Glass
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: "#ffffff",
+      roughness: 0.04,
+      transmission: 1,
+      thickness: 1.4,
+      ior: 1.45,
+      dispersion: 6,
+      clearcoat: 1,
+      clearcoatRoughness: 0.05,
+      attenuationColor: "#ffe6dc",
+      attenuationDistance: 4,
+      emissive: "#ff5a1f",
+      emissiveIntensity: 0,
+    });
+    const rig = new THREE.Group();
+    scene.add(rig);
+
+    let text, shards, textWidth = 1, baseY = 0.3;
+    const home = [], homeRot = [], pos = [], rot = [], vel = [], from = [], fromRot = [], axes = [], spins = [];
+    const dummy = new THREE.Object3D();
+    const turn = new THREE.Quaternion();
+
+    new FontLoader().load(CONFIG.fontUrl, (font) => {
+      const geometry = new TextGeometry(CONFIG.text, {
+        font,
+        size: 1.5,
+        depth: 0.55,
+        curveSegments: 8,
+        bevelEnabled: true,
+        bevelThickness: 0.06,
+        bevelSize: 0.045,
+        bevelSegments: 5,
+      });
+      geometry.center();
+      geometry.computeBoundingBox();
+      textWidth = geometry.boundingBox.max.x - geometry.boundingBox.min.x;
+      text = new THREE.Mesh(geometry, glass);
+      rig.add(text);
+
+      // Shards start on the surface of the letters.
+      const sampler = new MeshSurfaceSampler(text).build();
+      shards = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.17), glass, SHARDS);
+      shards.visible = false;
+      rig.add(shards);
+      for (let i = 0; i < SHARDS; i++) {
+        const point = new THREE.Vector3();
+        sampler.sample(point);
+        home.push(point);
+        homeRot.push(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6)));
+        pos.push(point.clone());
+        rot.push(new THREE.Quaternion());
+        vel.push(new THREE.Vector3());
+        from.push(new THREE.Vector3());
+        fromRot.push(new THREE.Quaternion());
+        axes.push(new THREE.Vector3().randomDirection());
+        spins.push(0);
+      }
+      fit();
+    });
+
+    // Interaction
+    let state = "idle", charge = 0, holding = false, since = 0;
+    const pointer = new THREE.Vector2();
+    const onUI = (e) => e.target.closest?.("a, button, input");
+    window.addEventListener("pointermove", (e) => pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1));
+    window.addEventListener("pointerdown", (e) => { if (!onUI(e)) holding = true; });
+    window.addEventListener("pointerup", () => (holding = false));
+    window.addEventListener("pointercancel", () => (holding = false));
+    window.addEventListener("blur", () => (holding = false));
+    window.addEventListener("contextmenu", (e) => e.preventDefault());
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !onUI(e)) { e.preventDefault(); holding = true; }
+    });
+    window.addEventListener("keyup", (e) => { if (e.code === "Space") holding = false; });
+
+    function explode(t) {
+      state = "shattered";
+      since = t;
+      text.visible = false;
+      shards.visible = true;
+      glass.emissiveIntensity = 0;
+      for (let i = 0; i < SHARDS; i++) {
+        pos[i].copy(home[i]);
+        rot[i].copy(homeRot[i]);
+        const dir = home[i].clone().setZ(home[i].z + 0.4).normalize();
+        vel[i].copy(dir).multiplyScalar(3 + Math.random() * 5);
+        vel[i].x += (Math.random() - 0.5) * 2;
+        vel[i].y += (Math.random() - 0.5) * 2;
+        vel[i].z += 1 + Math.random() * 3;
+        spins[i] = 4 + Math.random() * 10;
+      }
+      flash(0.85);
+    }
+
+    function regroup(t) {
+      state = "returning";
+      since = t;
+      for (let i = 0; i < SHARDS; i++) { from[i].copy(pos[i]); fromRot[i].copy(rot[i]); }
+    }
+
+    function settle() {
+      state = "idle";
+      charge = 0;
+      text.visible = true;
+      shards.visible = false;
+      flash(0.35);
+    }
+
+    function flash(strength) {
+      if (!reduced) flashEl.animate([{ opacity: strength }, { opacity: 0 }], { duration: 700, easing: "cubic-bezier(.2,.7,.2,1)" });
+    }
+
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+
+    function update(dt, t) {
+      if (!reduced) {
+        rig.rotation.y += (pointer.x * 0.35 - rig.rotation.y) * 0.06;
+        rig.rotation.x += (-pointer.y * 0.25 - rig.rotation.x) * 0.06;
+        rig.position.y = baseY + Math.sin(t * 0.9) * 0.06;
+      }
+
+      if (state === "idle") {
+        charge = holding ? Math.min(1, charge + dt / 1.1) : Math.max(0, charge - dt * 2.5);
+        const shake = charge * charge * 0.05;
+        text.position.set((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0);
+        text.scale.setScalar(1 + charge * 0.05);
+        glass.emissiveIntensity = charge * 0.5;
+        if (charge >= 1) explode(t);
+      } else if (state === "shattered") {
+        const drag = Math.exp(-1.8 * dt);
+        for (let i = 0; i < SHARDS; i++) {
+          vel[i].multiplyScalar(drag);
+          pos[i].addScaledVector(vel[i], dt);
+          spins[i] *= drag;
+          rot[i].multiply(turn.setFromAxisAngle(axes[i], spins[i] * dt));
+        }
+        if (!holding && t - since > 1.2) regroup(t);
+      } else {
+        const k = Math.min(1, (t - since) / 0.9), e = ease(k);
+        for (let i = 0; i < SHARDS; i++) {
+          pos[i].lerpVectors(from[i], home[i], e);
+          rot[i].slerpQuaternions(fromRot[i], homeRot[i], e);
+        }
+        if (k >= 1) settle();
+      }
+
+      if (state !== "idle") {
+        for (let i = 0; i < SHARDS; i++) {
+          dummy.position.copy(pos[i]);
+          dummy.quaternion.copy(rot[i]);
+          dummy.scale.setScalar(0.55 + (i % 7) * 0.12);
+          dummy.updateMatrix();
+          shards.setMatrixAt(i, dummy.matrix);
+        }
+        shards.instanceMatrix.needsUpdate = true;
+      }
+      hint.style.setProperty("--charge", charge.toFixed(3));
+    }
+
+    function fit() {
+      const height = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const width = height * camera.aspect;
+      const narrow = camera.aspect < 1;
+      rig.scale.setScalar(Math.min(1.3, (width * (narrow ? 0.82 : 0.62)) / textWidth));
+      baseY = narrow ? 0.7 : 0.3;
+      rig.position.y = baseY;
+    }
+
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      fit();
+    }
+    new ResizeObserver(resize).observe(canvas);
+
+    const timer = new THREE.Timer();
+    timer.connect(document); // pauses cleanly while the tab is hidden
+    renderer.setAnimationLoop((time) => {
+      timer.update(time);
+      const dt = Math.min(timer.getDelta(), 1 / 30);
+      const t = timer.getElapsed();
+      if (!reduced) backdrop.material.map.offset.x = (t * 0.012) % 1;
+      if (text) update(dt, t);
+      renderer.render(scene, camera);
+    });
+
+    // Rows of "PAGE NOT FOUND", drawn so they tile seamlessly left to right.
+    function typeTexture() {
+      const c = document.createElement("canvas");
+      c.width = 2048;
+      c.height = 1024;
+      const g = c.getContext("2d");
+      g.fillStyle = "#e9e6e1";
+      g.fillRect(0, 0, c.width, c.height);
+      const label = "PAGE NOT FOUND • ";
+      g.font = '900 100px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+      const size = (100 * (c.width / 3)) / g.measureText(label).width; // exactly three labels per row
+      g.font = `900 ${size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+      g.textBaseline = "middle";
+      const colors = ["#dcd7d0", "#dcd7d0", "#dcd7d0", "#dcd7d0", "#1a1714", "#ff5a1f", "#dcd7d0", "#dcd7d0", "#dcd7d0", "#dcd7d0"];
+      colors.forEach((color, row) => {
+        g.fillStyle = color;
+        const y = (row + 0.5) * (c.height / colors.length);
+        const shift = (row % 2) * (c.width / 6);
+        for (let x = -c.width / 3 + shift; x < c.width; x += c.width / 3) g.fillText(label, x, y);
+      });
+      const texture = new THREE.CanvasTexture(c);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.repeat.x = 40 / 17.2;
+      texture.anisotropy = 4;
+      return texture;
+    }
+  </script>
+</body>
+</html>

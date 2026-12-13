@@ -1,0 +1,16 @@
+{
+  "tier": { "simple": "Simple", "medium": "Medium", "advanced": "Advanced" },
+  "vibe": {
+    "minimal": "Minimal",
+    "editorial": "Editorial",
+    "retro": "Retro",
+    "playful": "Playful",
+    "dark": "Dark",
+    "illustrated": "Illustrated",
+    "calm": "Calm",
+    "generative": "Generative",
+    "3d": "3D"
+  },
+  "tech": { "css": "CSS only", "svg": "SVG", "canvas": "Canvas", "physics": "Physics", "webgl": "WebGL", "three": "Three.js" },
+  "interaction": { "static": "Static", "ambient": "Ambient", "scroll": "Scroll-driven", "cursor": "Cursor-reactive", "playable": "Playable" }
+}

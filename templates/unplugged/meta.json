@@ -1,0 +1,19 @@
+{
+  "name": "Unplugged",
+  "description": "A dead neon 404 with its cable dangling. Drag the plug into the wall socket (it's a real verlet rope) and the sign flickers back on, then takes you home. A button does the same for keyboards.",
+  "tier": "advanced",
+  "vibe": ["playful", "dark"],
+  "tech": ["canvas", "physics"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where you go once the power is back, and the Go home button." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The heading under the sign." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Small links under the buttons." }
+  ],
+  "inspiredBy": [
+    { "label": "Dribbble, unplugged-cable 404 pages", "url": "https://dribbble.com/search/unplugged-404" },
+    { "label": "Thomas Jakobsen, Advanced Character Physics (verlet integration)", "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf" }
+  ]
+}

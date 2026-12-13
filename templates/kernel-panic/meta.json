@@ -1,0 +1,19 @@
+{
+  "name": "Kernel Panic",
+  "description": "A CRT terminal that boots, logs your 404 and drops you at a working prompt. Type help, ls or cd blog to get somewhere; Tab completes and ↑ recalls history.",
+  "tier": "medium",
+  "vibe": ["retro", "dark"],
+  "tech": ["css"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where home, exit and cd ~ go." },
+    { "name": "title", "default": "\"Kernel panic: page not found\"", "description": "The highlighted first line." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "What ls lists and cd can go to." }
+  ],
+  "inspiredBy": [
+    { "label": "Dribbble, terminal and command-line 404 pages", "url": "https://dribbble.com/search/terminal-404" },
+    { "label": "CSS-Tricks, old-timey terminal styling", "url": "https://css-tricks.com/old-timey-terminal-styling/" }
+  ]
+}

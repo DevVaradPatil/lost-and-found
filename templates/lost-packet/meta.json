@@ -1,0 +1,19 @@
+{
+  "name": "Lost Packet",
+  "description": "A tiny runner game. Your lost data packet hops over firewalls, ducks under loose cables and grabs 200 OK coins. Best score sticks around in localStorage, and Home is always one click away.",
+  "tier": "advanced",
+  "vibe": ["playful", "retro", "dark"],
+  "tech": ["canvas"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "The Home link in the corner and the Take me home button." },
+    { "name": "title", "default": "\"Page not found\"", "description": "The heading on the start and game-over card." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Small links under the buttons." }
+  ],
+  "inspiredBy": [
+    { "label": "The browser offline runner genre", "url": "https://en.wikipedia.org/wiki/Endless_runner" },
+    { "label": "MDN, 2D breakout game with pure JavaScript", "url": "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_Breakout_game_pure_JavaScript" }
+  ]
+}

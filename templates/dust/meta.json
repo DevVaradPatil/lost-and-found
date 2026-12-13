@@ -1,0 +1,20 @@
+{
+  "name": "Dust",
+  "description": "\"404\" made of thousands of glowing particles. Your cursor stirs them into swirls, a click blows them apart, and they always drift back.",
+  "tier": "medium",
+  "vibe": ["dark", "generative"],
+  "tech": ["canvas"],
+  "interaction": "cursor",
+  "deps": [],
+  "added": "2026-12-13",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the home link points." },
+    { "name": "text", "default": "\"404\"", "description": "What the particles spell. Short words work best." },
+    { "name": "title", "default": "\"Page not found\"", "description": "Heading under the particles." },
+    { "name": "message", "default": "\"Whatever was here turned to dust…\"", "description": "Line under the heading." }
+  ],
+  "inspiredBy": [
+    { "label": "Dave Holloway, 404 with WebGL mouse flow (Awwwards)", "url": "https://www.awwwards.com/inspiration/404-page-with-webgl-mouse-flow-dave-holloway" },
+    { "label": "RedCircle.Life 404 (Awwwards)", "url": "https://www.awwwards.com/inspiration/404-page-not-found-redcircle-life" }
+  ]
+}
