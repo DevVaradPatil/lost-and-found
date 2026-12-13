@@ -4,6 +4,8 @@
 physics-driven and WebGL ones. Preview them live, then copy the one you like as plain HTML, a React component, or a
 Next.js `not-found.tsx`.
 
+**[Browse the library →](https://lost-and-found-opal-tau.vercel.app)**
+
 ![Six of the templates: a newspaper, a physics page, a night pond, a departures board, an elevator, and an underwater scroll](public/og.jpg)
 
 Every page keeps its way home visible, works with a keyboard, respects reduced motion, and comes in two versions:
@@ -31,7 +33,7 @@ Every page keeps its way home visible, works with a keyboard, respects reduced m
 
 ## Using one
 
-Open a template on the site, pick a tab, and copy. The full [install guide](app/docs/page.tsx) lives at `/docs` on the site.
+Open a template on the site, pick a tab, and copy. The full [install guide](https://lost-and-found-opal-tau.vercel.app/docs) covers every host.
 
 **Next.js**: save the component as `components/not-found/NotFound.tsx`, then:
 
@@ -47,13 +49,13 @@ export default function NotFoundPage() {
 **shadcn CLI**: installs the component, the `not-found.tsx` and any dependencies in one go:
 
 ```sh
-npx shadcn@latest add <site>/r/pond.json
+npx shadcn@latest add https://lost-and-found-opal-tau.vercel.app/r/pond.json
 ```
 
 Or register the namespace once in `components.json` and use short names:
 
 ```json
-{ "registries": { "@lostfound": "<site>/r/{name}.json" } }
+{ "registries": { "@lostfound": "https://lost-and-found-opal-tau.vercel.app/r/{name}.json" } }
 ```
 
 ```sh
