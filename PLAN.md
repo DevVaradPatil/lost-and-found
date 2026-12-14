@@ -131,7 +131,7 @@ Each one is **heavily inspired, never a copy**. They're ordered from simple to m
 - **Inspired by:** Trionn's hold-to-blast 3D type, Dribbble's "Frozen ice 3D" and crystal-green 404s, and the CUSP and Koto WebGL 404s.
 
 ### Backlog (next wave)
-VHS Glitch · Ink (fluid sim reveal) · Under Construction (low-poly 3D diorama, cranes lifting 4-0-4) · Spin the record · Lost & Found box · Colour-slider (Dropbox-style personalisation) · Rive character that follows the cursor · Weather (404 cloud that rains).
+Moved and expanded in **section 5, Next wave candidates**.
 
 ---
 
@@ -216,6 +216,102 @@ Vue and Svelte are left out until someone asks.
 1. **Phase 1:** the site skeleton plus three templates that test the whole pipeline: **Plain Good** (CSS), **Dust** (canvas), **Glass** (R3F). If those three work end to end (preview, copy, Next, CLI), the rest is just content.
 2. **Phase 2:** the remaining 10 templates.
 3. **Phase 3:** registry and CLI, contribute flow, posters and videos, README, launch.
+
+---
+
+## 5. Next wave candidates
+
+Researched after launch (December 2026). Each one fills a gap in the first 13: a missing vibe (handmade, risograph, character, tactile), a missing input (sound, phone tilt, the URL itself as a seed) or a newer platform feature (view transitions, `linear()` springs, WebGPU). Same rules as before: way home always visible, reduced motion respected, techniques not IP.
+
+| # | Name | Tier | Vibe | Technique | Deps | Fills the gap |
+|---|---|---|---|---|---|---|
+| 14 | **Missing Poster** | Simple | Handmade / print | CSS + pointer drag | 0 | Handmade look; links you physically tear off |
+| 15 | **Receipt** | Simple | Editorial / print | CSS | 0 | Cheapest possible joke, thermal-print look |
+| 16 | **Riso** | Simple | Risograph / print | CSS + SVG filters, `@property` | 0 | 2026 print trend; personalisation without JS |
+| 17 | **Peekaboo** | Medium | Character / clay | SVG + CSS `linear()` springs | 0 | First mascot; eyes follow the cursor |
+| 18 | **Lost & Found Box** | Medium | Illustrated / tactile | CSS + pointer drag | 0 | The library's namesake page |
+| 19 | **Labyrinth** | Medium | Retro / generative | Text (ASCII) + JS | 0 | Every missing URL gets its own maze |
+| 20 | **No Signal** | Medium | Retro / analog TV | Canvas noise + SVG displacement + Web Audio | 0 | Analog, not terminal; optional sound |
+| 21 | **Side B** | Advanced | Music / tactile | CSS + Web Audio | 0 | First page built around sound |
+| 22 | **Marble Run** | Advanced | Playful / mobile | Canvas + device tilt | 0 | First phone-native input |
+| 23 | **Marbling** | Advanced | Generative / craft | WebGL (mathematical marbling) | 0 | Craft generative, unlike Dust's particles |
+| 24 | **Under Construction** | Advanced | 3D diorama | three.js · R3F · rapier | 3–4 | A second, warmer 3D flagship |
+| 25 | **Sandcastle** | Advanced | Generative / frontier | WebGPU compute, canvas fallback | 0 | The WebGPU showcase |
+
+**Build first:** 14, 17, 18, 19 and 22. They're cheap or medium, cover the biggest gaps (handmade, a character, the namesake, URL-seeded, phone-native) and need no dependencies.
+
+### 14. Missing Poster
+- **See:** A photocopied "MISSING" flyer taped to a wall: *"LOST: one page. Answers to /blog/2019/the-page-you-wanted. Last seen: a moment ago."* A smudged halftone "photo" of a blank page. Tear-off tabs along the bottom.
+- **Interact:** Each tab is a link (Home, Blog, Docs, Contact) written vertically. **Drag a tab down to tear it off**: it rips along a perforated edge and falls, then navigates. Click works too. Torn tabs leave a gap.
+- **Inspired by:** street lost-pet posters and the 2026 "messy, made by humans" illustration trend. Uses the real path, rule #2.
+
+### 15. Receipt
+- **See:** A thermal printer feeds out a receipt: *"ORDER #404, 1 × page_you_wanted: OUT OF STOCK"*, then line items for each real section with prices like "Blog: free".
+- **Interact:** The receipt prints line by line (CSS steps). Each line item is a link. A dashed "tear here" Home link sits at the bottom. Hover makes the paper curl slightly.
+- **Inspired by:** receipt-style order confirmations; the joke is in the copy.
+
+### 16. Riso
+- **See:** A two-colour risograph poster of a huge "404", fluorescent pink over blue, with grain and slightly off registration.
+- **Interact:** Pick the ink drums (three colour swatches, radio buttons) and the poster re-prints in the new pair. The misregistration drifts with the cursor. **No JS for the colours**: `:has()` on the radio buttons plus `@property` transitions.
+- **Inspired by:** risograph zines and Dropbox's personalisable error illustrations ("colour slider" in the old backlog).
+
+### 17. Peekaboo
+- **See:** An original clay-style blob character peeking over the top edge of a giant "404". Its eyes follow the cursor.
+- **Interact:** Poke it: it squashes, giggles (visual only) and points at the Home button with a springy arm (`linear()` spring easing). Ignore it for a while and it falls asleep. On touch it follows your last tap.
+- **Inspired by:** Hakim El Hattab's cursor-following eyes and claymorphism. Character design entirely our own, drawn in SVG.
+
+### 18. Lost & Found Box
+- **See:** A cardboard lost-property box on a counter, labelled "LOST & FOUND". Items spill out: an umbrella, one glove, a key ring, a scarf, each with a paper tag.
+- **Interact:** **Rummage**: drag items out of the box to read their tags; each tag is a real section ("Glove → Docs"). The page you wanted isn't in there, and a note at the bottom of the box says so, with the Home link.
+- **Inspired by:** our own name. The obvious signature template for the library.
+
+### 19. Labyrinth
+- **See:** An ASCII maze drawn in monospace characters, with `@` at the entrance and `⌂` (home) at the exit.
+- **Interact:** Arrow keys or swipe to walk. **The maze is seeded from the URL path**, so every missing URL gets its own maze, and the same URL always gives the same one. Characters shuffle in a short glyph animation as it generates. A "Skip the maze" link goes straight home.
+- **Inspired by:** Andreas Gysin's procedural ASCII work (technique credit) and a "404 maze" write-up on Medium. About 3 KB, text only.
+
+### 20. No Signal
+- **See:** An old CRT television showing static and a "NO SIGNAL" card.
+- **Interact:** Turn the channel dial (drag or scroll). Each channel is a section and shows its name on a test card; channel 4 is Home. Static between channels is canvas noise warped by an SVG displacement filter. **Sound is off by default**: a speaker toggle turns on a Web Audio hiss and click.
+- **Inspired by:** VHS/glitch pages (old backlog "VHS Glitch"), reworked so it's analog TV rather than another terminal.
+
+### 21. Side B
+- **See:** A turntable with a record labelled "404: Side B". The sleeve's tracklist is your links.
+- **Interact:** The record spins; **drag it to scratch**, with a synthesised Web Audio scratch sound (no audio files). Drop the needle on a track to navigate. Muted until the first interaction, per autoplay rules.
+- **Inspired by:** old backlog "Spin the record". The first page in the library built around sound.
+
+### 22. Marble Run
+- **See:** A wooden tilt maze shaped like "404", with a steel marble and a hole marked Home.
+- **Interact:** **On phones, tilt the device** (DeviceOrientation, with the iOS permission prompt behind a "Tilt to play" button). On desktop the board tilts toward the cursor. Roll the marble into Home to go there; other holes are labelled with sections.
+- **Inspired by:** wooden labyrinth toys. The library's first phone-native input.
+
+### 23. Marbling
+- **See:** Ink floating on water: drops of colour dropped onto a tray, and the "404" printed out of them like Turkish ebru paper.
+- **Interact:** Click to drop ink, drag to comb it into patterns. Uses closed-form "mathematical marbling" transforms (Jaffer and Lu), so it's crisp and cheap, not a fluid sim. A **Print it** button freezes the pattern.
+- **Inspired by:** the old "Ink" backlog idea, moved away from a generic fluid sim so it doesn't overlap with Pond.
+
+### 24. Under Construction
+- **See:** A low-poly 3D diorama of a building site at golden hour. A crane lifts blocks shaped like 4, 0 and 4.
+- **Interact:** Orbit the scene; click a block to drop it and the crane fetches it again (rapier physics). A hard-hat sign holds the Home link in the DOM.
+- **Inspired by:** the old backlog idea and the "site under construction" GIF era, made warm and tactile.
+
+### 25. Sandcastle
+- **See:** "404" built as a sandcastle on a beach. Waves roll in.
+- **Interact:** Brush it with the cursor and the sand slides (falling-sand automaton); waves slowly erode it, and it rebuilds when you leave. **WebGPU compute** where available, with a smaller canvas 2D fallback.
+- **Inspired by:** WebGPU sand simulations shared on CodePen in 2026 and Codrops' WebGPU tutorials. The library's showcase for the newest GPU API.
+
+### Platform features worth trying along the way
+- `linear()` easing for springs (Peekaboo, Missing Poster), `@starting-style` for entry animations, `sibling-index()` for CSS-only stagger (Receipt), `corner-shape` for tickets and tags (experimental, progressive only), view transitions for state changes (Riso re-print). Chrome-only features are progressive enhancement only: every template must look complete without them.
+
+### Also from the old backlog
+- **Weather** (a 404 cloud that rains) is parked: too close to Dust's particles. **Rive character** is parked until a template needs a runtime dependency; Peekaboo covers the character slot in plain SVG.
+
+### Sources for this wave
+- [Awwwards: Interactive 404 by IGNITE](https://www.awwwards.com/inspiration/interactive-404-ignite-r-agency) · [Awwwards: Luca Nardi shader 404](https://www.awwwards.com/inspiration/page-404-luca-nardi-portfolio-1) · [Awwwards 404 collection](https://awwwards.com/websites/404-pages)
+- [Digital Silk: 30 best 404 pages for 2026](https://www.digitalsilk.com/web-design/web-trends/best-404-pages/) · [EasyWP: interactive 404 pages](https://www.easywp.com/blog/interactive-404-pages) · [Colorlib 2026 roundup](https://colorlib.com/wp/404-error-pages/)
+- [Creative Bloq: illustration trends for 2026](https://www.creativebloq.com/art/illustration/messy-meaningful-and-made-by-humans-the-biggest-illustration-trends-for-2026) · [Line25: web design trends 2026](https://line25.com/articles/web-design-trends-2026/) · [UX Planet: lessons from a brutalist 404](https://uxplanet.org/heres-what-happened-when-i-designed-this-404-page-e09be5174ab0)
+- [Level Up: 404 maze (Gysin-inspired ASCII)](https://levelup.gitconnected.com/404-maze-26eb26c42775)
+- [Chrome: What's new in web UI, I/O 26](https://developer.chrome.com/blog/new-in-web-ui-io26) · [Codrops: persistent WebGPU page transitions](https://tympanus.net/codrops/2026/06/30/building-persistent-page-transitions-with-webgpu-and-vanilla-javascript/) · [Codrops: Shader.se scroll-driven WebGPU](https://tympanus.net/codrops/2026/05/19/80s-business-tech-seamless-scene-transitions-inside-shader-ses-scroll-driven-webgpu-pipeline/)
 
 ---
 

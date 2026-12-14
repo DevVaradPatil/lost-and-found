@@ -1,0 +1,19 @@
+{
+  "name": "Marble Run",
+  "description": "A wooden tilt board with \"404\" built out of walls. Tilt it with your mouse, the arrow keys or your phone and roll the marble into a hole. The one inside the 0 goes home, the others go where their labels say.",
+  "tier": "advanced",
+  "vibe": ["playful"],
+  "tech": ["canvas", "physics"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-14",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the hole inside the 0 (and the Home button) goes." },
+    { "name": "title", "default": "\"This page rolled away.\"", "description": "The heading above the board." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "The first four get holes on the board. All of them are listed under it." }
+  ],
+  "inspiredBy": [
+    { "label": "Ball-in-a-maze tilt puzzles", "url": "https://en.wikipedia.org/wiki/Ball-in-a-maze_puzzle" },
+    { "label": "MDN, detecting device orientation", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Device_orientation_events/Detecting_device_orientation" }
+  ]
+}

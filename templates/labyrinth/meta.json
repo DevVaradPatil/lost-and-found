@@ -1,0 +1,19 @@
+{
+  "name": "Labyrinth",
+  "description": "A puzzle-book maze drawn in box-drawing characters, generated from the URL that 404'd, so every broken link gets its own maze. Walk the @ to the exit with arrow keys, WASD, swipes or the d-pad and it takes you home. Or skip it.",
+  "tier": "medium",
+  "vibe": ["retro", "generative"],
+  "tech": ["css"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-14",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the exit (and the skip link) goes." },
+    { "name": "title", "default": "\"You're lost. Literally.\"", "description": "The heading above the maze." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Shortcuts listed under the maze." }
+  ],
+  "inspiredBy": [
+    { "label": "Jamis Buck, maze generation with the recursive backtracker", "url": "https://weblog.jamisbuck.org/2010/12/27/maze-generation-recursive-backtracking" },
+    { "label": "Wikipedia, box-drawing characters", "url": "https://en.wikipedia.org/wiki/Box-drawing_characters" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Peekaboo",
+  "description": "A clay blob peeks over a giant \"404\" and its eyes follow your cursor. Poke it and it jumps, giggles and points at the way home. Leave it alone and it dozes off.",
+  "tier": "medium",
+  "vibe": ["playful", "illustrated"],
+  "tech": ["svg", "css"],
+  "interaction": "cursor",
+  "deps": [],
+  "added": "2026-12-14",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the Home button goes (and where the blob points)." },
+    { "name": "title", "default": "\"Oh! You found me.\"", "description": "The heading under the blob." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "Shown as small chips under the Home button." }
+  ],
+  "inspiredBy": [
+    { "label": "Hakim El Hattab's cursor-following eyes", "url": "https://hakim.se/" },
+    { "label": "MDN, the linear() easing function for spring motion", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear" }
+  ]
+}

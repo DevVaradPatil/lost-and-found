@@ -1,0 +1,19 @@
+{
+  "name": "Lost & Found Box",
+  "description": "A cardboard lost-property box on a counter. Umbrellas, gloves, keys and a rubber duck poke out of it, each with a luggage tag that's one of your links. Drag things out, drop them back in. Your page isn't in there.",
+  "tier": "medium",
+  "vibe": ["illustrated", "playful"],
+  "tech": ["svg", "css"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-14",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the note on the box points." },
+    { "name": "title", "default": "\"Not in the box.\"", "description": "The heading above the box." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "One item per link, its label on the tag. Six drawings, repeated after that." }
+  ],
+  "inspiredBy": [
+    { "label": "Lost-property offices, and this library's name", "url": "https://en.wikipedia.org/wiki/Lost_and_found" },
+    { "label": "Wendy's and Codecademy's playful, hands-on 404 pages", "url": "https://www.easywp.com/blog/interactive-404-pages" }
+  ]
+}

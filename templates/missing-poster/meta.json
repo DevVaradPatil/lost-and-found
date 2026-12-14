@@ -1,0 +1,19 @@
+{
+  "name": "Missing Poster",
+  "description": "A photocopied \"MISSING\" flyer taped to a wall, asking if you've seen the exact page you typed. Each link is a tear-off tab: pull one down past the perforation and it rips off and takes you there.",
+  "tier": "simple",
+  "vibe": ["editorial", "illustrated"],
+  "tech": ["css"],
+  "interaction": "playable",
+  "deps": [],
+  "added": "2026-12-14",
+  "props": [
+    { "name": "homeHref", "default": "\"/\"", "description": "Where the first tab and the \"homepage\" link go." },
+    { "name": "title", "default": "\"Have you seen this page?\"", "description": "The line under MISSING." },
+    { "name": "links", "default": "Blog, Docs, Pricing, Contact", "description": "One tear-off tab per link, after Home." }
+  ],
+  "inspiredBy": [
+    { "label": "Street lost-pet posters with tear-off contact tabs", "url": "https://en.wikipedia.org/wiki/Lost_pet" },
+    { "label": "Creative Bloq, the \"messy, made by humans\" illustration trend for 2026", "url": "https://www.creativebloq.com/art/illustration/messy-meaningful-and-made-by-humans-the-biggest-illustration-trends-for-2026" }
+  ]
+}
